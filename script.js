@@ -1,101 +1,142 @@
+const CORTE_POR_ANO = {
+    "2022": 6,
+    "2023": 7,
+};
+
+function obterCorte() {
+    const anoIngresso = document.getElementById("anoIngresso").value;
+    return CORTE_POR_ANO[anoIngresso] ?? 7;
+}
+
 function selecaoItens() {
-    // Obter valores dos campos
     const situacaoDisciplina = document.getElementById("situacaoDisciplina").value;
     const tipoDisciplina = document.getElementById("tipoDisciplina").value;
     const anoIngresso = document.getElementById("anoIngresso").value;
+    const isRegular = situacaoDisciplina === "regular";
 
-    // Limpar campos para não ficar nota calculada errada
     limparAll();
     ocultarAll();
 
-    //Incluir Avaliação de Aprendizagem
+    // Regras por ano de ingresso
     mostrarSecao("avaliacaoAprendizagem2023", anoIngresso === "2023");
     mostrarSecao("avaliacaoAprendizagem2022", anoIngresso === "2022");
-    
-    // Definir quais inputs serão inseridos
+
+    // Campos e fórmulas conforme tipo de disciplina e situação
     switch (tipoDisciplina) {
         case "teoricaTradicional":
-            mostrarSecao("secaoProvas", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("secaoAva", situacaoDisciplina === "regular");
-            mostrarSecao("secaoExame", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("avaliacaoTeoricasGraduacao", situacaoDisciplina === "regular" || "dp");
+            mostrarSecao("secaoProvas", true);
+            mostrarSecao("secaoAva", isRegular);
+            mostrarSecao("avaliacaoTeoricasGraduacao", true);
             break;
         case "teoricaTecnologica":
-            mostrarSecao("secaoProvas", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("secaoPims", situacaoDisciplina === "regular");
-            mostrarSecao("secaoAva", situacaoDisciplina === "regular");
-            mostrarSecao("secaoExame", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("avaliacaoTeoricasTecnologos", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("avaliacaoPim", situacaoDisciplina === "regular" || "dp");
+            mostrarSecao("secaoProvas", true);
+            mostrarSecao("secaoPims", isRegular);
+            mostrarSecao("secaoAva", isRegular);
+            mostrarSecao("avaliacaoTeoricasTecnologos", true);
+            mostrarSecao("avaliacaoPim", true);
             break;
         case "praticaLaboratorio":
-            mostrarSecao("secaoProvas", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("secaoRelatorios", situacaoDisciplina === "regular");
-            mostrarSecao("secaoExame", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("avaliacaoPraticaLabotarios", situacaoDisciplina === "regular" || "dp");
+            mostrarSecao("secaoProvas", true);
+            mostrarSecao("secaoRelatorios", isRegular);
+            mostrarSecao("avaliacaoPraticaLabotarios", true);
             break;
         case "praticaLicenciatura":
-            mostrarSecao("secaoRelatorios", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("secaoRelatoriosLic", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("secaoChat", situacaoDisciplina === "regular");
-            mostrarSecao("secaoExame", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("avaliacaoPraticaLicenciaturas", situacaoDisciplina === "regular" || "dp");
+            mostrarSecao("secaoRelatorios", true);
+            mostrarSecao("secaoRelatoriosLic", true);
+            mostrarSecao("secaoChat", isRegular);
+            mostrarSecao("avaliacaoPraticaLicenciaturas", true);
             break;
         case "tcc":
-            mostrarSecao("secaoTcc", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("avaliacaoTcc", situacaoDisciplina === "regular" || "dp");
-            mostrarSecao("avaliacaoEstagio", situacaoDisciplina === "regular" || "dp");
+            mostrarSecao("secaoTcc", true);
+            mostrarSecao("avaliacaoTcc", true);
+            mostrarSecao("avaliacaoEstagio", true);
             break;
+    }
+
+    // Exibir apenas a fórmula da situação selecionada (Regular ou DP)
+    document.querySelectorAll(".formula-regular").forEach((el) => {
+        el.style.display = isRegular ? "block" : "none";
+    });
+    document.querySelectorAll(".formula-dp").forEach((el) => {
+        el.style.display = isRegular ? "none" : "block";
+    });
+}
+
+function obterCamposVisiveisObrigatorios() {
+    const tipoDisciplina = document.getElementById("tipoDisciplina").value;
+    const isRegular = document.getElementById("situacaoDisciplina").value === "regular";
+
+    switch (tipoDisciplina) {
+        case "teoricaTradicional":
+            return isRegular ? ["prova1", "ava"] : ["prova1"];
+        case "teoricaTecnologica":
+            return isRegular ? ["prova1", "pim1", "ava"] : ["prova1"];
+        case "praticaLaboratorio":
+            return isRegular ? ["prova1", "relatorio1"] : ["prova1"];
+        case "praticaLicenciatura":
+            return isRegular ? ["relatorio1", "relatorioFinal", "chat1"] : ["relatorio1", "relatorioFinal"];
+        case "tcc":
+            return ["tcc1", "banca"];
+        default:
+            return [];
     }
 }
 
-function calcular() {
-    // Obter valores dos campos
+function lerNumero(id) {
+    const raw = document.getElementById(id).value.trim();
+    if (raw === "") {
+        return null;
+    }
+    const valor = parseFloat(raw.replace(",", "."));
+    return Number.isNaN(valor) ? null : valor;
+}
+
+function calcular(exibirAvisoVazio = false) {
     const anoIngresso = document.getElementById("anoIngresso").value;
     const situacaoDisciplina = document.getElementById("situacaoDisciplina").value;
     const tipoDisciplina = document.getElementById("tipoDisciplina").value;
-    const prova1 = parseFloat(document.getElementById("prova1").value) || 0;
-    const ava = parseFloat(document.getElementById("ava").value) || 0;
-    const pim1 = parseFloat(document.getElementById("pim1").value) || 0;
-    const relatorio1 =
-        parseFloat(document.getElementById("relatorio1").value) || 0;
-    const relatorioFinal =
-        parseFloat(document.getElementById("relatorioFinal").value) || 0;
-    const chat1 = parseFloat(document.getElementById("chat1").value) || 0;
-    const tcc1 = parseFloat(document.getElementById("tcc1").value) || 0;
-    const banca = parseFloat(document.getElementById("banca").value) || 0;
-    const exame = parseFloat(document.getElementById("exame").value) || 0;
+    const corte = obterCorte();
+
+    const camposObrigatorios = obterCamposVisiveisObrigatorios();
+    const algumPreenchido = camposObrigatorios.some((id) => lerNumero(id) !== null);
+
+    if (!algumPreenchido) {
+        if (exibirAvisoVazio) {
+            atualizarResultado("Preencha ao menos uma nota para calcular.", "neutro", "—", "—");
+        } else {
+            atualizarResultado("Aguardando notas", "neutro", "—", "—");
+        }
+        mostrarSecao("secaoExame", false);
+        return;
+    }
+
+    const prova1 = lerNumero("prova1") ?? 0;
+    const ava = lerNumero("ava") ?? 0;
+    const pim1 = lerNumero("pim1") ?? 0;
+    const relatorio1 = lerNumero("relatorio1") ?? 0;
+    const relatorioFinal = lerNumero("relatorioFinal") ?? 0;
+    const chat1 = lerNumero("chat1") ?? 0;
+    const tcc1 = lerNumero("tcc1") ?? 0;
+    const banca = lerNumero("banca") ?? 0;
+    const exameValor = lerNumero("exame");
 
     // Calcular média da disciplina (MD)
     let md = 0;
     switch (tipoDisciplina) {
         case "teoricaTradicional":
-            if (situacaoDisciplina === "dp") {
-                md = prova1;
-            } else {
-                md = prova1 * 0.9 + ava * 0.1;
-            }
+            md = situacaoDisciplina === "dp" ? prova1 : prova1 * 0.9 + ava * 0.1;
             break;
         case "teoricaTecnologica":
-            if (situacaoDisciplina === "dp") {
-                md = prova1;
-            } else {
-                md = prova1 * 0.7 + pim1 * 0.2 + ava * 0.1;
-            }
+            md = situacaoDisciplina === "dp" ? prova1 : prova1 * 0.7 + pim1 * 0.2 + ava * 0.1;
             break;
         case "praticaLicenciatura":
-            if (situacaoDisciplina === "dp") {
-                md = relatorio1 * 0.3 + relatorioFinal * 0.7;
-            } else {
-                md = relatorio1 * 0.2 + relatorioFinal * 0.7 + (chat1 === 0 ? 0 : 1);
-            }
+            md =
+                situacaoDisciplina === "dp"
+                    ? relatorio1 * 0.3 + relatorioFinal * 0.7
+                    : relatorio1 * 0.2 + relatorioFinal * 0.7 + Math.min(Math.max(chat1, 0), 1);
             break;
         case "praticaLaboratorio":
-            if (situacaoDisciplina === "dp") {
-                md = prova1;
-            } else {
-                md = prova1 * 0.7 + relatorio1 * 0.3;
-            }
+            md = situacaoDisciplina === "dp" ? prova1 : prova1 * 0.7 + relatorio1 * 0.3;
             break;
         case "tcc":
             md = tcc1 * 0.7 + banca * 0.3;
@@ -105,45 +146,69 @@ function calcular() {
     // Arredondamento da MD
     if (anoIngresso === "2022" && md >= 5.7 && md < 6) {
         md = 6;
-    } else if (md >= 6.7 && md < 7) {
+    } else if (anoIngresso !== "2022" && md >= 6.7 && md < 7) {
         md = 7;
     }
 
-    // Calcular média final (MF)
-    let mf = 0;
-    if (md < (anoIngresso === "2022" ? 6 : 7)) {
-        mf = md * 0.5 + exame * 0.5;
-    } else {
-        mf = md;
+    // TCC não possui exame
+    if (tipoDisciplina === "tcc") {
+        mostrarSecao("secaoExame", false);
+        const aprovadoTcc = md >= corte;
+        atualizarResultado(
+            aprovadoTcc ? "Aprovado" : "Reprovado",
+            aprovadoTcc ? "aprovado" : "reprovado",
+            md.toFixed(2),
+            md.toFixed(2)
+        );
+        return;
     }
 
-    // Arredondamento da MF
+    // Aprovado direto pela MD
+    if (md >= corte) {
+        mostrarSecao("secaoExame", false);
+        atualizarResultado("Aprovado", "aprovado", md.toFixed(2), md.toFixed(2));
+        return;
+    }
+
+    // Precisa de exame: exibe o campo de exame dinamicamente
+    mostrarSecao("secaoExame", true);
+
+    if (exameValor === null) {
+        const notaMinimaExame = Math.max(0, 10 - md).toFixed(2);
+        atualizarResultado(
+            `Exame necessário: tire pelo menos ${notaMinimaExame} pontos`,
+            "exame",
+            md.toFixed(2),
+            "Aguardando exame"
+        );
+        return;
+    }
+
+    let mf = md * 0.5 + exameValor * 0.5;
     if (mf >= 4.75 && mf < 5) {
         mf = 5;
     }
 
-    // Exibir resultados
-    document.getElementById("md").textContent = md.toFixed(2);
-    document.getElementById("mf").textContent = mf.toFixed(2);
-
-    if (mf >= (anoIngresso === "2022" ? 5 : 5)) {
-        document.getElementById("situacaoResultado").textContent = "Aprovado";
-        document.getElementById("situacaoResultado").className = "aprovado";
-        //alert("Aprovado!");
-    } else if (exame === 0) {
-        document.getElementById("situacaoResultado").textContent = "Você precisa fazer exame, com pelo menos " + (10 - md).toFixed(2) + " pontos.";
-        document.getElementById("situacaoResultado").className = "reprovado";
-        //alert("Você precisa fazer exame, com nota acima de: " + (10 - md).toFixed(2));
+    if (mf >= 5) {
+        atualizarResultado("Aprovado", "aprovado", md.toFixed(2), mf.toFixed(2));
     } else {
-        document.getElementById("situacaoResultado").textContent = "Reprovado";
-        document.getElementById("situacaoResultado").className = "reprovado";
-        //alert("Reprovado!");
+        atualizarResultado("Reprovado", "reprovado", md.toFixed(2), mf.toFixed(2));
     }
+}
+
+function atualizarResultado(situacaoTexto, classeStatus, mdTexto, mfTexto) {
+    const situacaoEl = document.getElementById("situacaoResultado");
+    situacaoEl.textContent = situacaoTexto;
+    situacaoEl.className = classeStatus === "neutro" ? "neutro" : `status-badge ${classeStatus}`;
+    document.getElementById("md").textContent = mdTexto;
+    document.getElementById("mf").textContent = mfTexto;
 }
 
 function mostrarSecao(secaoId, mostrar) {
     const secao = document.getElementById(secaoId);
-    secao.style.display = mostrar ? "block" : "none";
+    if (secao) {
+        secao.style.display = mostrar ? "block" : "none";
+    }
 }
 
 function limparAll() {
@@ -151,9 +216,13 @@ function limparAll() {
     for (const input of inputs) {
         input.value = "";
     }
-    document.getElementById("situacaoResultado").textContent = "";
-    document.getElementById("md").textContent = "";
-    document.getElementById("mf").textContent = "";
+    const aviso = document.getElementById("avisoValidacao");
+    if (aviso) {
+        aviso.textContent = "";
+        aviso.style.display = "none";
+    }
+    mostrarSecao("secaoExame", false);
+    atualizarResultado("Aguardando notas", "neutro", "—", "—");
 }
 
 function ocultarAll() {
@@ -164,7 +233,38 @@ function ocultarAll() {
 }
 
 function validarInput(input, limite) {
-    if (input.value > limite) {
-        input.value = limite;
+    const aviso = document.getElementById("avisoValidacao");
+    const valor = parseFloat(input.value);
+
+    if (Number.isNaN(valor)) {
+        if (aviso) {
+            aviso.textContent = "";
+            aviso.style.display = "none";
+        }
+        calcular(false);
+        return;
     }
+
+    if (valor < 0) {
+        input.value = 0;
+        if (aviso) {
+            aviso.textContent = "A nota mínima permitida é 0.";
+            aviso.style.display = "block";
+        }
+    } else if (valor > limite) {
+        input.value = limite;
+        if (aviso) {
+            aviso.textContent = `A nota máxima para este campo é ${limite}.`;
+            aviso.style.display = "block";
+        }
+    } else if (aviso) {
+        aviso.textContent = "";
+        aviso.style.display = "none";
+    }
+
+    calcular(false);
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+    selecaoItens();
+});
