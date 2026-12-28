@@ -1,119 +1,263 @@
 @charset "UTF-8";
 
 :root {
-    --color-white: #fff;
-    --color-black: #000;
-    --color-quaternary: #075ebd;
-    --color-tertiary: #07366a;
-    --color-primary: #3689e2;
-    --color-success: #208436;
-    --color-secondary: #6c757d;
-    --color-warning: #f7e704;
+    --color-bg: #f5f7fa;
+    --color-surface: #ffffff;
+    --color-border: #dee2e6;
+    --color-text: #212529;
+    --color-muted: #5c636a;
+    --color-primary: #075ebd;
+    --color-primary-hover: #054a96;
+    --color-secondary-bg: #e9ecef;
+    --color-secondary-hover: #dde2e6;
+    --color-secondary-border: #ced4da;
+    --color-success-text: #146c43;
+    --color-success-bg: #d1e7dd;
+    --color-warning-text: #855800;
+    --color-warning-bg: #fff3cd;
+    --color-danger-text: #b02a37;
+    --color-danger-bg: #f8d7da;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
-header, footer{
-    text-align: center;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
-    font-family: sans-serif;
-    /* margin: 0 auto;*/
-    /* padding: 20px; */
-    /* background-color: #ccc; */
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.5;
+}
+
+header,
+footer {
+    text-align: center;
+    padding: 20px 16px;
+}
+
+header {
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: #07366a;
+}
+
+header p {
+    margin: 4px 0 0;
+    color: var(--color-muted);
+    font-weight: 500;
 }
 
 main {
-    display: inline-block;
-    align-content: center;
-    /* margin: 10px;*/
+    max-width: 1040px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 24px;
+    align-items: start;
 }
 
-div {
-    margin: 5px;
+#formCalculo,
+#resultado,
+#regras {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
 }
 
-#formCalculo {
-    width: 300px;
-    /*padding: 20px; */
-    float: left;
+.painel-direito {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.campo-grupo {
+    margin-bottom: 14px;
 }
 
 label {
     display: block;
-    margin-top: 10px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.dica-campo {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: var(--color-muted);
 }
 
 input[type="number"],
 select {
     width: 100%;
-    padding: 5px;
-    border: 1px solid var(--color-secondary);
-    border-radius: 3px;
-    box-sizing: border-box;
+    padding: 10px 12px;
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-secondary-border);
+    border-radius: 6px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(7, 94, 189, 0.2);
+}
+
+.aviso-validacao {
+    margin: 8px 0 0;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--color-danger-text);
+    background-color: var(--color-danger-bg);
+}
+
+.botoes-acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
 }
 
 button {
-    margin: 10px;
-    color: var(--color-white);
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
+    flex: 1;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 6px;
     cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-#btCalcular:hover, #btLimpar:hover {
-    background-color: var(--color-secondary);
+button:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
 }
 
 #btCalcular {
     background-color: var(--color-primary);
+    color: #ffffff;
+    border: 1px solid var(--color-primary);
+}
+
+#btCalcular:hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
 }
 
 #btLimpar {
-    background-color: var(--color-warning);
+    background-color: var(--color-secondary-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-secondary-border);
 }
 
-#resultado {
-    width: 300px;
-    /* margin-top: 20px; */
-    padding: 20px;
-    border: 1px solid var(--color-secondary);
-    border-radius: 5px;
-    float: left;
-    box-shadow: inset -2px -2px 6px 0px #00000034;
+#btLimpar:hover {
+    background-color: var(--color-secondary-hover);
 }
 
-#regras {
-    float: left;
-    width: 55%;
-    /* padding: 20px */;
+#resultado h2 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
 }
 
-/* Esconder seções inicialmente */
+.resultado-linha {
+    margin: 8px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.aprovado {
+    color: var(--color-success-text);
+    background-color: var(--color-success-bg);
+}
+
+.exame {
+    color: var(--color-warning-text);
+    background-color: var(--color-warning-bg);
+}
+
+.reprovado {
+    color: var(--color-danger-text);
+    background-color: var(--color-danger-bg);
+}
+
+.neutro {
+    color: var(--color-muted);
+    font-weight: 500;
+}
+
+#regras h3 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: #07366a;
+}
+
+#regras h4 {
+    margin: 14px 0 8px;
+    font-size: 0.98rem;
+}
+
+.formula-box {
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 6px 0;
+}
+
+math {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+}
+
 .iniciarOculto {
     display: none;
 }
 
-/* Estilos para mensagens de aprovação/reprovação */
-.aprovado {
-    color: green;
-    font-weight: bold;
+footer {
+    color: var(--color-muted);
+    font-size: 0.9rem;
 }
 
-.reprovado {
-    color: red;
-    font-size: 18px;
-    font-weight: bold;
+footer a {
+    color: var(--color-primary);
 }
 
-math {
-    font-size: 4vmin;
-    padding: 20px;
-}
+@media screen and (max-width: 768px) {
+    main {
+        grid-template-columns: 1fr;
+        margin: 16px auto;
+        gap: 16px;
+    }
 
-@media screen and (max-width: 600px) {
-    #formCalculo, math, #regras {
-        width: 95%;
-        /* padding: 20px; */
+    #formCalculo,
+    #resultado,
+    #regras {
+        padding: 16px;
     }
 }
