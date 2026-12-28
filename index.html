@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css" />
 
   <!-- Scripts -->
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 
   <!-- Favicons -->
   <link href="https://www.unip.br/assets/img/favicon.png" rel="icon" />
@@ -23,733 +23,475 @@
   </header>
 
   <main>
-    <div id="formCalculo">
-      <label for="situacaoDisciplina">Situação:</label>
-      <select id="situacaoDisciplina" onchange="selecaoItens()">
-        <option value="regular" selected>Regular da Série</option>
-        <option value="dp">Dependência / Adaptação</option>
-      </select>
+    <form id="formCalculo" onsubmit="event.preventDefault(); calcular(true);" novalidate>
+      <div class="campo-grupo">
+        <label for="situacaoDisciplina">Situação:</label>
+        <select id="situacaoDisciplina" onchange="selecaoItens()">
+          <option value="regular" selected>Regular da Série</option>
+          <option value="dp">Dependência / Adaptação</option>
+        </select>
+      </div>
 
-      <label for="anoIngresso">Ano de Ingresso:</label>
-      <select id="anoIngresso" onchange="selecaoItens()">
-        <option value="2022">2022 ou Anterior</option>
-        <option value="2023" selected>2023 em diante</option>
-      </select>
+      <div class="campo-grupo">
+        <label for="anoIngresso">Ano de Ingresso:</label>
+        <select id="anoIngresso" onchange="selecaoItens()">
+          <option value="2022">2022 ou Anterior (média 6,0)</option>
+          <option value="2023" selected>2023 em diante (média 7,0)</option>
+        </select>
+      </div>
 
-      <label for="tipoDisciplina">Tipo de Disciplina:</label>
-      <select id="tipoDisciplina" onchange="selecaoItens()">
-        <option value="teoricaTradicional">
-          Teórica/Estudos Disciplinares (Tradicional)
-        </option>
-        <option value="teoricaTecnologica">
-          Teórica/Estudos Disciplinares (Tecnólogo)
-        </option>
-        <option value="praticaLaboratorio">Prática (Laboratório)</option>
-        <option value="praticaLicenciatura">
-          Prática (Licenciaturas, Farmácia e Enfermagem)
-        </option>
-        <option value="tcc">Trabalho de Curso</option>
-      </select>
+      <div class="campo-grupo">
+        <label for="tipoDisciplina">Tipo de Disciplina:</label>
+        <select id="tipoDisciplina" onchange="selecaoItens()">
+          <option value="teoricaTradicional">
+            Teórica/Estudos Disciplinares (Tradicional)
+          </option>
+          <option value="teoricaTecnologica">
+            Teórica/Estudos Disciplinares (Tecnólogo)
+          </option>
+          <option value="praticaLaboratorio">Prática (Laboratório)</option>
+          <option value="praticaLicenciatura">
+            Prática (Licenciaturas, Farmácia e Enfermagem)
+          </option>
+          <option value="tcc">Trabalho de Curso</option>
+        </select>
+      </div>
 
-      <section id="secaoProvas">
-        <label for="prova1">Nota da Avaliação ou Substitutiva:</label>
-        <input type="number" placeholder="Nota de avaliação" id="prova1" min="0" max="10" step="0.1"
-          oninput="validarInput(this, 10)" onchange="calcular()" />
+      <section id="secaoProvas" class="campo-grupo">
+        <label for="prova1">Nota da Avaliação ou Substitutiva (0 a 10):</label>
+        <input type="number" inputmode="decimal" placeholder="Ex.: 7,5" id="prova1" min="0" max="10" step="0.1"
+          oninput="validarInput(this, 10)" />
+        <small class="dica-campo">Aceita ponto ou vírgula (ex.: 7.5 ou 7,5).</small>
       </section>
 
-      <section id="secaoAva">
-        <label for="ava">AVA (notas dos Questionários):</label>
-        <input type="number" placeholder="Some notas de questionários" id="ava" min="0" max="10" step="0.1"
-          oninput="validarInput(this, 10)" onchange="calcular()" />
+      <section id="secaoAva" class="campo-grupo">
+        <label for="ava">AVA – Questionários (0 a 10):</label>
+        <input type="number" inputmode="decimal" placeholder="Soma dos questionários (0 a 10)" id="ava" min="0" max="10"
+          step="0.1" oninput="validarInput(this, 10)" />
+        <small class="dica-campo">Peso de 10% na média.</small>
       </section>
 
-      <section id="secaoPims" class="iniciarOculto">
-        <label for="pim1">PIM:</label>
-        <input type="number" placeholder="Projeto Integrado Multidisciplinar" id="pim1" min="0" max="10" step="0.1"
-          oninput="validarInput(this, 10)" onchange="calcular()" />
+      <section id="secaoPims" class="campo-grupo iniciarOculto">
+        <label for="pim1">PIM (0 a 10):</label>
+        <input type="number" inputmode="decimal" placeholder="Projeto Integrado Multidisciplinar" id="pim1" min="0"
+          max="10" step="0.1" oninput="validarInput(this, 10)" />
+        <small class="dica-campo">Peso de 20% na média.</small>
       </section>
 
-      <section id="secaoRelatorios" class="iniciarOculto">
-        <label for="relatorio1">Relatório:</label>
-        <input type="number" placeholder="Relatório" id="relatorio1" min="0" max="10" step="0.1"
-          oninput="validarInput(this, 10)" onchange="calcular()" />
+      <section id="secaoRelatorios" class="campo-grupo iniciarOculto">
+        <label for="relatorio1">Relatório (0 a 10):</label>
+        <input type="number" inputmode="decimal" placeholder="Nota do relatório" id="relatorio1" min="0" max="10"
+          step="0.1" oninput="validarInput(this, 10)" />
       </section>
 
-      <section id="secaoRelatoriosLic" class="iniciarOculto">
-        <label for="relatorioFinal">Relatório Final:</label>
-        <input type="number" placeholder="Relatório Final" id="relatorioFinal" min="0" max="10" step="0.1"
-          oninput="validarInput(this, 10)" onchange="calcular()" />
+      <section id="secaoRelatoriosLic" class="campo-grupo iniciarOculto">
+        <label for="relatorioFinal">Relatório Final (0 a 10):</label>
+        <input type="number" inputmode="decimal" placeholder="Nota do relatório final" id="relatorioFinal" min="0"
+          max="10" step="0.1" oninput="validarInput(this, 10)" />
       </section>
 
-      <section id="secaoChat" class="iniciarOculto">
-        <label for="chat1">Chat:</label>
-        <input type="number" placeholder="Se Participou 1 ponto" id="chat1" min="0" max="1" step="0.1"
-          oninput="validarInput(this, 1)" onchange="calcular()" />
+      <section id="secaoChat" class="campo-grupo iniciarOculto">
+        <label for="chat1">Chat (0 ou 1 ponto):</label>
+        <input type="number" inputmode="decimal" placeholder="1 se participou, 0 se não" id="chat1" min="0" max="1"
+          step="0.1" oninput="validarInput(this, 1)" />
+        <small class="dica-campo">Vale até 1 ponto somado diretamente à média.</small>
       </section>
 
-      <section id="secaoTcc" class="iniciarOculto">
-        <label for="tcc1">Trabalho de Conclusão:</label>
-        <input type="number" placeholder="Nota do trabalho" id="tcc1" min="0" max="10" step="0.1"
-          oninput="validarInput(this, 10)" onchange="calcular()" />
+      <section id="secaoTcc" class="campo-grupo iniciarOculto">
+        <div class="campo-grupo">
+          <label for="tcc1">Trabalho de Conclusão (0 a 10):</label>
+          <input type="number" inputmode="decimal" placeholder="Nota do trabalho" id="tcc1" min="0" max="10" step="0.1"
+            oninput="validarInput(this, 10)" />
+        </div>
 
-        <label for="banca">Banca:</label>
-        <input type="number" placeholder="Nota da banca" id="banca" min="0" max="10" step="0.1"
-          oninput="validarInput(this, 10)" onchange="calcular()" />
+        <div class="campo-grupo">
+          <label for="banca">Banca (0 a 10):</label>
+          <input type="number" inputmode="decimal" placeholder="Nota da banca" id="banca" min="0" max="10" step="0.1"
+            oninput="validarInput(this, 10)" />
+        </div>
       </section>
 
-      <section id="secaoExame">
-        <label for="exame">Exame:</label>
-        <input type="number" placeholder="Nota de avaliação exame" id="exame" min="0" max="10" step="0.1"
-          oninput="validarInput(this, 10)" onchange="calcular()" />
+      <section id="secaoExame" class="campo-grupo iniciarOculto">
+        <label for="exame">Exame (0 a 10):</label>
+        <input type="number" inputmode="decimal" placeholder="Nota do exame" id="exame" min="0" max="10" step="0.1"
+          oninput="validarInput(this, 10)" />
+        <small class="dica-campo">Preencha após realizar a prova de exame.</small>
       </section>
 
-      <button type="button" id="btCalcular" onclick="calcular()">
-        Calcular
-      </button>
-      <button type="button" id="btLimpar" onclick="limparAll()">
-        Limpar
-      </button>
-    </div>
+      <p id="avisoValidacao" class="aviso-validacao" role="alert" style="display: none;"></p>
 
-    <div id="resultado">
-      <h2>Resultado</h2>
-      <p id="situacaoTexto">
-        Situação:
-        <strong><span id="situacaoResultado" class=""></span></strong>
-      </p>
-      <p>
-        Média da Disciplina (MD):
-        <strong><span id="md" class=""></span></strong>
-      </p>
-      <p>
-        Média Final (MF): <strong><span id="mf" class=""></span></strong>
-      </p>
-    </div>
+      <div class="botoes-acoes">
+        <button type="submit" id="btCalcular">Calcular</button>
+        <button type="button" id="btLimpar" onclick="limparAll()">Limpar</button>
+      </div>
+    </form>
 
-    <div id="regras">
-      <h3>COMPOSIÇÃO DA MÉDIA</h3>
-      <section id="avaliacaoTeoricasGraduacao">
-        <p><strong>
-            I – Disciplinas Teóricas e Estudos Disciplinares– Cursos Tradicionais
-          </strong></p>
-        <p><strong>Regular</strong></p>
-
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mn>9</mn>
-                <mo>&#xd7;</mo>
-                <mi>P</mi>
-                <mi>r</mi>
-                <mi>o</mi>
-                <mi>v</mi>
-                <mi>a</mi>
-                <mo>&#xA0;</mo>
-                <mo>+</mo>
-                <mo>&#xA0;</mo>
-                <mn>1</mn>
-                <mo>&#xd7;</mo>
-                <mi>A</mi>
-                <mi>V</mi>
-                <mi>A</mi>
-              </mrow>
-              <mn>10</mn>
-            </mfrac>
-          </math>
+    <div class="painel-direito">
+      <div id="resultado" aria-live="polite">
+        <h2>Resultado</h2>
+        <p id="situacaoTexto" class="resultado-linha">
+          <span>Situação:</span>
+          <span id="situacaoResultado" class="neutro">Aguardando notas</span>
         </p>
+        <p class="resultado-linha">
+          <span>Média da Disciplina (MD):</span>
+          <strong id="md">—</strong>
+        </p>
+        <p class="resultado-linha">
+          <span>Média Final (MF):</span>
+          <strong id="mf">—</strong>
+        </p>
+      </div>
 
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>F</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mi>M</mi>
-                <mi>D</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mi>E</mi>
-                <mi>X</mi>
-              </mrow>
-              <mn>2</mn>
-            </mfrac>
-          </math>
-        </p>
+      <div id="regras">
+        <h3>COMPOSIÇÃO DA MÉDIA</h3>
+        <section id="avaliacaoTeoricasGraduacao">
+          <h4>I – Disciplinas Teóricas e Estudos Disciplinares – Cursos Tradicionais</h4>
+          <div class="formula-regular">
+            <p><strong>Regular</strong></p>
+            <div class="formula-box">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>M</mi><mi>D</mi><mo>=</mo>
+                <mfrac>
+                  <mrow><mn>9</mn><mo>&#xd7;</mo><mi>Prova</mi><mo>+</mo><mn>1</mn><mo>&#xd7;</mo><mi>AVA</mi></mrow>
+                  <mn>10</mn>
+                </mfrac>
+              </math>
+            </div>
+          </div>
 
-        <p><strong>Dependência / Adaptação</strong></p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mi>P</mi>
-            <mi>r</mi>
-            <mi>o</mi>
-            <mi>v</mi>
-            <mi>a</mi>
-          </math>
-        </p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>F</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mi>M</mi>
-                <mi>D</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mi>E</mi>
-                <mi>X</mi>
-              </mrow>
-              <mn>2</mn>
-            </mfrac>
-          </math>
-        </p>
-      </section>
+          <div class="formula-dp">
+            <p><strong>Dependência / Adaptação</strong></p>
+            <div class="formula-box">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>M</mi><mi>D</mi><mo>=</mo><mi>Prova</mi>
+              </math>
+            </div>
+          </div>
 
-      <section id="avaliacaoTeoricasTecnologos" class="iniciarOculto">
-        <p>
-          <strong>II - Disciplinas Teóricas e Estudos Disciplinares - Cursos
-            Tecnológicos - exceto disciplinas práticas de Radiologia e
-            Estética</strong>
-        </p>
-        <p><strong>Regular</strong></p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mn>7</mn>
-                <mo>&#xd7;</mo>
-                <mi>P</mi>
-                <mi>r</mi>
-                <mi>o</mi>
-                <mi>v</mi>
-                <mi>a</mi>
-                <mo>&#xA0;</mo>
-                <mo>+</mo>
-                <mo>&#xA0;</mo>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mi>M</mi><mi>F</mi><mo>=</mo>
+              <mfrac>
+                <mrow><mi>M</mi><mi>D</mi><mo>+</mo><mi>E</mi><mi>X</mi></mrow>
                 <mn>2</mn>
-                <mo>&#xd7;</mo>
-                <mi>P</mi>
-                <mi>I</mi>
-                <mi>M</mi>
-                <mo>&#xA0;</mo>
-                <mo>+</mo>
-                <mo>&#xA0;</mo>
-                <mn>1</mn>
-                <mo>&#xd7;</mo>
-                <mi>A</mi>
-                <mi>V</mi>
-                <mi>A</mi>
-              </mrow>
-              <mn>10</mn>
-            </mfrac>
-          </math>
-        </p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>F</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mi>M</mi>
-                <mi>D</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mi>E</mi>
-                <mi>X</mi>
-              </mrow>
-              <mn>2</mn>
-            </mfrac>
-          </math>
-        </p>
+              </mfrac>
+            </math>
+          </div>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msub><mi>EX</mi><mi>mínimo</mi></msub><mo>=</mo><mn>10</mn><mo>&#x2212;</mo><mi>M</mi><mi>D</mi>
+            </math>
+          </div>
+        </section>
 
-        <p><strong>Dependência / Adaptação</strong></p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mi>P</mi>
-            <mi>r</mi>
-            <mi>o</mi>
-            <mi>v</mi>
-            <mi>a</mi>
-          </math>
-        </p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>F</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mi>M</mi>
-                <mi>D</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mi>E</mi>
-                <mi>X</mi>
-              </mrow>
-              <mn>2</mn>
-            </mfrac>
-          </math>
-        </p>
+        <section id="avaliacaoTeoricasTecnologos" class="iniciarOculto">
+          <h4>II – Disciplinas Teóricas e Estudos Disciplinares – Cursos Tecnológicos (exceto práticas de Radiologia e Estética)</h4>
+          <div class="formula-regular">
+            <p><strong>Regular</strong></p>
+            <div class="formula-box">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>M</mi><mi>D</mi><mo>=</mo>
+                <mfrac>
+                  <mrow><mn>7</mn><mo>&#xd7;</mo><mi>Prova</mi><mo>+</mo><mn>2</mn><mo>&#xd7;</mo><mi>PIM</mi><mo>+</mo><mn>1</mn><mo>&#xd7;</mo><mi>AVA</mi></mrow>
+                  <mn>10</mn>
+                </mfrac>
+              </math>
+            </div>
+          </div>
 
-      </section>
+          <div class="formula-dp">
+            <p><strong>Dependência / Adaptação</strong></p>
+            <div class="formula-box">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>M</mi><mi>D</mi><mo>=</mo><mi>Prova</mi>
+              </math>
+            </div>
+          </div>
 
-      <section id="avaliacaoPraticaLicenciaturas" class="iniciarOculto">
-        <p>
-          <strong>III - Disciplinas Cunho Prático / Prática Docente: Licenciaturas,
-            Farmácia e Enfermagem</strong>
-        </p>
-        <p><strong>Regular</strong></p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mi>M</mi><mi>F</mi><mo>=</mo>
+              <mfrac>
+                <mrow><mi>M</mi><mi>D</mi><mo>+</mo><mi>E</mi><mi>X</mi></mrow>
                 <mn>2</mn>
-                <mo>&#xd7;</mo>
-                <mi>R</mi>
-                <mi>e</mi>
-                <mi>l</mi>
-                <mi>a</mi>
-                <mi>t</mi>
-                <mi>&#xf3;</mi>
-                <mi>r</mi>
-                <mi>i</mi>
-                <mi>o</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mn>7</mn>
-                <mo>&#xd7;</mo>
-                <mi>R</mi>
-                <mi>e</mi>
-                <mi>l</mi>
-                <mi>a</mi>
-                <mi>t</mi>
-                <mi>&#xf3;</mi>
-                <mi>r</mi>
-                <mi>i</mi>
-                <mi>o</mi>
-                <mo>&#xa0;</mo>
-                <mi>F</mi>
-                <mi>i</mi>
-                <mi>n</mi>
-                <mi>a</mi>
-                <mi>l</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mn>1</mn>
-                <mo>&#xd7;</mo>
-                <mi>C</mi>
-                <mi>h</mi>
-                <mi>a</mi>
-                <mi>t</mi>
-              </mrow>
-              <mn>10</mn>
-            </mfrac>
-          </math>
-        </p>
-        <math xmlns="http://www.w3.org/1998/Math/MathML">
-          <mi>M</mi>
-          <mi>F</mi>
-          <mo>=</mo>
-          <mfrac>
-            <mrow>
-              <mi>M</mi>
-              <mi>D</mi>
-              <mo>&#xa0;</mo>
-              <mo>+</mo>
-              <mo>&#xa0;</mo>
-              <mi>E</mi>
-              <mi>X</mi>
-            </mrow>
-            <mn>2</mn>
-          </mfrac>
-        </math>
+              </mfrac>
+            </math>
+          </div>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msub><mi>EX</mi><mi>mínimo</mi></msub><mo>=</mo><mn>10</mn><mo>&#x2212;</mo><mi>M</mi><mi>D</mi>
+            </math>
+          </div>
+        </section>
 
-        <p><strong>Dependência / Adaptação</strong></p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mn>3</mn>
-                <mo>&#xd7;</mo>
-                <mi>R</mi>
-                <mi>e</mi>
-                <mi>l</mi>
-                <mi>a</mi>
-                <mi>t</mi>
-                <mi>&#xf3;</mi>
-                <mi>r</mi>
-                <mi>i</mi>
-                <mi>o</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mn>7</mn>
-                <mo>&#xd7;</mo>
-                <mi>R</mi>
-                <mi>e</mi>
-                <mi>l</mi>
-                <mi>a</mi>
-                <mi>t</mi>
-                <mi>&#xf3;</mi>
-                <mi>r</mi>
-                <mi>i</mi>
-                <mi>o</mi>
-                <mo>&#xa0;</mo>
-                <mi>F</mi>
-                <mi>i</mi>
-                <mi>n</mi>
-                <mi>a</mi>
-                <mi>l</mi>
-              </mrow>
-              <mn>10</mn>
-            </mfrac>
-          </math>
-        </p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>F</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mi>M</mi>
-                <mi>D</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mi>E</mi>
-                <mi>X</mi>
-              </mrow>
-              <mn>2</mn>
-            </mfrac>
-          </math>
-        </p>
-      </section>
+        <section id="avaliacaoPraticaLicenciaturas" class="iniciarOculto">
+          <h4>III – Disciplinas de Cunho Prático / Prática Docente: Licenciaturas, Farmácia e Enfermagem</h4>
+          <div class="formula-regular">
+            <p><strong>Regular</strong></p>
+            <div class="formula-box">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>M</mi><mi>D</mi><mo>=</mo>
+                <mfrac>
+                  <mrow><mn>2</mn><mo>&#xd7;</mo><mi>Relatório</mi><mo>+</mo><mn>7</mn><mo>&#xd7;</mo><mi>Relatório Final</mi></mrow>
+                  <mn>10</mn>
+                </mfrac>
+                <mo>+</mo><mi>Chat</mi><mo>&#xA0;</mo><mo>(</mo><mn>0</mn><mo>&#xA0;</mo><mtext>ou</mtext><mo>&#xA0;</mo><mn>1</mn><mo>)</mo>
+              </math>
+            </div>
+          </div>
 
-      <section id="avaliacaoPraticaLabotarios" class="iniciarOculto">
-        <p><strong>IV - Disciplinas Práticas (laboratórios)</strong></p>
-        <p>
-          <strong>Cursos: Biomedicina – CST Estética e Cosmética – Sup. Tec. em Análise e Desenvolvimento de Sistemas –
-            Sup. em Gestão da Tecnologia da Informação – Sup. Tec. em Redes de Computadores – Sup. Tec. em Segurança da
-            Informação – Sup. Tec. em Design de Interiores – Sup. Tec. em Gastronomia – Ciência da Computação – Educação
-            Física – Enfermagem – Farmácia – Física – Fisioterapia – Nutrição – Química – Ciências Biológicas –
-            Engenharia Civil e Produção – Radiologia</strong>
-        </p>
-        <p><strong>Regular</strong></p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mn>3</mn>
-                <mo>&#xd7;</mo>
-                <mi>R</mi>
-                <mi>e</mi>
-                <mi>l</mi>
-                <mi>a</mi>
-                <mi>t</mi>
-                <mi>&#xf3;</mi>
-                <mi>r</mi>
-                <mi>i</mi>
-                <mi>o</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mn>7</mn>
-                <mo>&#xd7;</mo>
-                <mi>P</mi>
-                <mi>r</mi>
-                <mi>o</mi>
-                <mi>v</mi>
-                <mi>a</mi>
-              </mrow>
-              <mn>10</mn>
-            </mfrac>
-          </math>
-        </p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>F</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mi>M</mi>
-                <mi>D</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mi>E</mi>
-                <mi>X</mi>
-              </mrow>
-              <mn>2</mn>
-            </mfrac>
-          </math>
-        </p>
+          <div class="formula-dp">
+            <p><strong>Dependência / Adaptação</strong></p>
+            <div class="formula-box">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>M</mi><mi>D</mi><mo>=</mo>
+                <mfrac>
+                  <mrow><mn>3</mn><mo>&#xd7;</mo><mi>Relatório</mi><mo>+</mo><mn>7</mn><mo>&#xd7;</mo><mi>Relatório Final</mi></mrow>
+                  <mn>10</mn>
+                </mfrac>
+              </math>
+            </div>
+          </div>
 
-        <p><strong>Dependência / Adaptação</strong></p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mi>P</mi>
-            <mi>r</mi>
-            <mi>o</mi>
-            <mi>v</mi>
-            <mi>a</mi>
-          </math>
-        </p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>F</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mi>M</mi>
-                <mi>D</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mi>E</mi>
-                <mi>X</mi>
-              </mrow>
-              <mn>2</mn>
-            </mfrac>
-          </math>
-        </p>
-      </section>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mi>M</mi><mi>F</mi><mo>=</mo>
+              <mfrac>
+                <mrow><mi>M</mi><mi>D</mi><mo>+</mo><mi>E</mi><mi>X</mi></mrow>
+                <mn>2</mn>
+              </mfrac>
+            </math>
+          </div>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msub><mi>EX</mi><mi>mínimo</mi></msub><mo>=</mo><mn>10</mn><mo>&#x2212;</mo><mi>M</mi><mi>D</mi>
+            </math>
+          </div>
+        </section>
 
-      <section id="avaliacaoTcc" class="iniciarOculto">
-        <p><strong>V - Trabalho de Curso</strong></p>
-        <p><strong>Regular / Dependência / Adaptação</strong></p>
-        <p>
-          <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <mi>M</mi>
-            <mi>D</mi>
-            <mo>=</mo>
-            <mfrac>
-              <mrow>
-                <mn>7</mn>
-                <mo>&#xd7;</mo>
-                <mi>T</mi>
-                <mi>r</mi>
-                <mi>a</mi>
-                <mi>b</mi>
-                <mi>a</mi>
-                <mi>l</mi>
-                <mi>h</mi>
-                <mi>o</mi>
-                <mo>&#xa0;</mo>
-                <mo>+</mo>
-                <mo>&#xa0;</mo>
-                <mn>3</mn>
-                <mo>&#xd7;</mo>
-                <mi>B</mi>
-                <mi>a</mi>
-                <mi>n</mi>
-                <mi>c</mi>
-                <mi>a</mi>
-              </mrow>
-              <mn>10</mn>
-            </mfrac>
-          </math>
-        </p>
-      </section>
+        <section id="avaliacaoPraticaLabotarios" class="iniciarOculto">
+          <h4>IV – Disciplinas Práticas (laboratórios)</h4>
+          <p>
+            <strong>Cursos: Biomedicina – CST Estética e Cosmética – Sup. Tec. em Análise e Desenvolvimento de Sistemas –
+              Sup. em Gestão da Tecnologia da Informação – Sup. Tec. em Redes de Computadores – Sup. Tec. em Segurança da
+              Informação – Sup. Tec. em Design de Interiores – Sup. Tec. em Gastronomia – Ciência da Computação – Educação
+              Física – Enfermagem – Farmácia – Física – Fisioterapia – Nutrição – Química – Ciências Biológicas –
+              Engenharia Civil e Produção – Radiologia</strong>
+          </p>
+          <div class="formula-regular">
+            <p><strong>Regular</strong></p>
+            <div class="formula-box">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>M</mi><mi>D</mi><mo>=</mo>
+                <mfrac>
+                  <mrow><mn>3</mn><mo>&#xd7;</mo><mi>Relatório</mi><mo>+</mo><mn>7</mn><mo>&#xd7;</mo><mi>Prova</mi></mrow>
+                  <mn>10</mn>
+                </mfrac>
+              </math>
+            </div>
+          </div>
 
-      <section id="avaliacaoEstagio" class="iniciarOculto">
-        <p><strong>VI – Estágio Curricular</strong></p>
-        <p>
-          <strong>Administração e Ciências Contábeis:</strong> MA (média de Aproveitamento)
-        </p>
-        <p>
-          <strong>Serviço social e Licenciaturas:</strong> CH - Carga Horária
-        </p>
-      </section>
+          <div class="formula-dp">
+            <p><strong>Dependência / Adaptação</strong></p>
+            <div class="formula-box">
+              <math xmlns="http://www.w3.org/1998/Math/MathML">
+                <mi>M</mi><mi>D</mi><mo>=</mo><mi>Prova</mi>
+              </math>
+            </div>
+          </div>
 
-      <section id="avaliacaoPim" class="iniciarOculto">
-        <p>
-          <strong>VII – Projeto Intergrado Multidisciplinar – PIM</strong>
-        </p>
-        <p>
-          <strong>Regular e DP:</strong> MA (média de Aproveitamento)
-        </p>
-      </section>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mi>M</mi><mi>F</mi><mo>=</mo>
+              <mfrac>
+                <mrow><mi>M</mi><mi>D</mi><mo>+</mo><mi>E</mi><mi>X</mi></mrow>
+                <mn>2</mn>
+              </mfrac>
+            </math>
+          </div>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <msub><mi>EX</mi><mi>mínimo</mi></msub><mo>=</mo><mn>10</mn><mo>&#x2212;</mo><mi>M</mi><mi>D</mi>
+            </math>
+          </div>
+        </section>
 
-      <section id="avaliacaoAprendizagem2022" class="iniciarOculto">
-        <h3>AVALIAÇÃO DE APRENDIZAGEM – ATÉ 2022</h3>
-        <p>
-          <strong>(Somente para os alunos matriculados no currículo 2022 e
-            anteriores)</strong>
-        </p>
-        <p>
-          O aluno somente poderá ser aprovado e/ou prestar exames com o mínimo
-          de 75% (setenta e cinco por cento) de frequência às atividades
-          programadas para a disciplina.
-        </p>
-        <p>
-          Os critérios de promoção envolvendo simultaneamente a frequência e o
-          aproveitamento escolar são os seguintes:
-        </p>
-        <ul>
-          <li>
-            Se a frequência do aluno for inferior a 75% (setenta e cinco por
-            cento), ele estará reprovado na disciplina;
-          </li>
-        </ul>
-        <ol type="a">
-          <li>
-            Se a Média da Disciplina MD for igual ou superior a 6,0 (seis), o
-            aluno estará aprovado na disciplina. A Média Final é igual à (MF =
-            MD), sem necessidade de realizar o Exame;
-          </li>
-          <li>
-            Se MD for inferior a 6,0 (seis), o aluno deverá submeter-se ao
-            Exame da disciplina; a Média Final (MF) da disciplina para o aluno
-            que realiza o Exame é a média aritmética MF = (MD + EX)/2.
-          </li>
-          <li>
-            Se MF for igual ou superior a 5,0 (cinco), o aluno estará aprovado
-            na disciplina;
-          </li>
-          <li>
-            O aluno estará reprovado quando obtiver MF inferior a 5,0 (cinco)
-            e ficará sujeito ao regime de dependência na disciplina.
-          </li>
-          <li>
-            Quando a MD for maior ou igual a 5,7 (cinco vírgula sete) e menor
-            que 6,0 (seis), a MD será arredondada para 6,0 (seis). Quando a MF
-            for maior ou igual a 4,75 (quatro vírgula setenta e cinco) e menor
-            que 5,0 (cinco), a MF será arredondada para 5,0 (cinco).
-          </li>
-        </ol>
-        <p>
-          A Avaliação Presencial (AP) de cada disciplina poderá ser composta
-          de questões objetivas e questões discursivas, de sorte que as
-          questões discursivas tenham peso de 50% (cinquenta por cento) do
-          valor da AP (Avaliação Presencial).
-        </p>
-        <p>
-          O Exame de cada disciplina será composto de modo similar à Avaliação
-          Presencial em estrutura e tipos de questões, excetuando-se TCC,
-          estágios supervisionados e as disciplinas práticas.
-        </p>
-        <p>
-          A Avaliação Substitutiva de cada disciplina será composta de modo
-          similar à Avaliação Presencial em estrutura, pesos e tipos de
-          questões.
-        </p>
-        <p>
-          Para incentivar o uso pelo aluno das novas tecnologias de
-          comunicação, interação e informação indispensáveis para uma formação
-          de qualidade em um curso da EaD, as avaliações virtuais terão 10%
-          (dez por cento) de sua composição atribuídos a título de
-          participação e interação no ambiente virtual de aprendizagem.
-        </p>
-      </section>
+        <section id="avaliacaoTcc" class="iniciarOculto">
+          <h4>V – Trabalho de Curso</h4>
+          <p><strong>Regular / Dependência / Adaptação (sem exame)</strong></p>
+          <div class="formula-box">
+            <math xmlns="http://www.w3.org/1998/Math/MathML">
+              <mi>M</mi><mi>D</mi><mo>=</mo>
+              <mfrac>
+                <mrow><mn>7</mn><mo>&#xd7;</mo><mi>Trabalho</mi><mo>+</mo><mn>3</mn><mo>&#xd7;</mo><mi>Banca</mi></mrow>
+                <mn>10</mn>
+              </mfrac>
+            </math>
+          </div>
+        </section>
 
-      <section id="avaliacaoAprendizagem2023">
-        <h3>AVALIAÇÃO DE APRENDIZAGEM - A PARTIR DE 2023</h3>
-        <p>
-          <strong>(Somente para os alunos matriculados no currículo 2023 em
-            diante)</strong>
-        </p>
-        <p>
-          O aluno somente poderá ser aprovado e/ou prestar exames com o mínimo
-          de 75% (setenta e cinco por cento) de frequência às atividades
-          programadas para a disciplina.
-        </p>
-        <p>
-          Os critérios de promoção envolvendo simultaneamente a frequência e o
-          aproveitamento escolar são os seguintes:
-        </p>
-        <ul>
-          <li>
-            Se a frequência do aluno for inferior a 75% (setenta e cinco por
-            cento), ele estará reprovado na disciplina;
-          </li>
-        </ul>
-        <ol type="a">
-          <li>
-            Se a Média da Disciplina MD for igual ou superior a 7,0 (sete),
-            o aluno estará aprovado na disciplina. A Média Final é igual à (MF
-            = MD), sem necessidade de realizar o Exame;
-          </li>
-          <li>
-            Se MD for inferior a 7,0 (sete), o aluno deverá submeter-se ao
-            Exame da disciplina; a Média Final (MF) da disciplina para o aluno
-            que realiza o Exame é a média aritmética MF = (MD + EX)/2.
-          </li>
-          <li>
-            Se MF for igual ou superior a 5,0 (cinco), o aluno estará aprovado
-            na disciplina;
-          </li>
-          <li>
-            O aluno estará reprovado quando obtiver MF inferior a 5,0 (cinco)
-            e ficará sujeito ao regime de dependência na disciplina.
-          </li>
-          <li>
-            Quando a MD for maior ou igual a 6,7 (seis vírgula sete) e menor
-            que 7,0 (sete), a MD será arredondada para 7,0 (sete). Quando a MF
-            for maior ou igual a 4,75 (quatro vírgula setenta e cinco) e menor
-            que 5,0 (cinco), a MF será arredondada para 5,0 (cinco).
-          </li>
-        </ol>
-        <p>
-          A Avaliação Presencial (AP) de cada disciplina poderá ser composta
-          de questões objetivas e questões discursivas, de sorte que as
-          questões discursivas tenham peso de 50% (cinquenta por cento) do
-          valor da AP (Avaliação Presencial).
-        </p>
-        <p>
-          O Exame de cada disciplina será composto de modo similar à Avaliação
-          Presencial em estrutura e tipos de questões, excetuando-se TCC,
-          estágios supervisionados e as disciplinas práticas.
-        </p>
-        <p>
-          A Avaliação Substitutiva de cada disciplina será composta de modo
-          similar à Avaliação Presencial em estrutura, pesos e tipos de
-          questões.
-        </p>
-        <p>
-          Para incentivar o uso pelo aluno das novas tecnologias de
-          comunicação, interação e informação indispensáveis para uma formação
-          de qualidade em um curso da EaD, as avaliações virtuais terão 10%
-          (dez por cento) de sua composição atribuídos a título de
-          participação e interação no ambiente virtual de aprendizagem.
-        </p>
-      </section>
+        <section id="avaliacaoEstagio" class="iniciarOculto">
+          <h4>VI – Estágio Curricular</h4>
+          <p>
+            <strong>Administração e Ciências Contábeis:</strong> MA (Média de Aproveitamento)
+          </p>
+          <p>
+            <strong>Serviço Social e Licenciaturas:</strong> CH – Carga Horária
+          </p>
+        </section>
+
+        <section id="avaliacaoPim" class="iniciarOculto">
+          <h4>VII – Projeto Integrado Multidisciplinar – PIM</h4>
+          <p>
+            <strong>Regular e DP:</strong> MA (Média de Aproveitamento)
+          </p>
+        </section>
+
+        <section id="avaliacaoAprendizagem2022" class="iniciarOculto">
+          <h3>AVALIAÇÃO DE APRENDIZAGEM – ATÉ 2022</h3>
+          <p>
+            <strong>(Somente para os alunos matriculados no currículo 2022 e
+              anteriores)</strong>
+          </p>
+          <p>
+            O aluno somente poderá ser aprovado e/ou prestar exames com o mínimo
+            de 75% (setenta e cinco por cento) de frequência às atividades
+            programadas para a disciplina.
+          </p>
+          <p>
+            Os critérios de promoção envolvendo simultaneamente a frequência e o
+            aproveitamento escolar são os seguintes:
+          </p>
+          <ul>
+            <li>
+              Se a frequência do aluno for inferior a 75% (setenta e cinco por
+              cento), ele estará reprovado na disciplina;
+            </li>
+          </ul>
+          <ol type="a">
+            <li>
+              Se a Média da Disciplina MD for igual ou superior a 6,0 (seis), o
+              aluno estará aprovado na disciplina. A Média Final é igual à (MF =
+              MD), sem necessidade de realizar o Exame;
+            </li>
+            <li>
+              Se MD for inferior a 6,0 (seis), o aluno deverá submeter-se ao
+              Exame da disciplina; a Média Final (MF) da disciplina para o aluno
+              que realiza o Exame é a média aritmética MF = (MD + EX)/2.
+            </li>
+            <li>
+              Se MF for igual ou superior a 5,0 (cinco), o aluno estará aprovado
+              na disciplina;
+            </li>
+            <li>
+              O aluno estará reprovado quando obtiver MF inferior a 5,0 (cinco)
+              e ficará sujeito ao regime de dependência na disciplina.
+            </li>
+            <li>
+              Quando a MD for maior ou igual a 5,7 (cinco vírgula sete) e menor
+              que 6,0 (seis), a MD será arredondada para 6,0 (seis). Quando a MF
+              for maior ou igual a 4,75 (quatro vírgula setenta e cinco) e menor
+              que 5,0 (cinco), a MF será arredondada para 5,0 (cinco).
+            </li>
+          </ol>
+          <p>
+            A Avaliação Presencial (AP) de cada disciplina poderá ser composta
+            de questões objetivas e questões discursivas, de sorte que as
+            questões discursivas tenham peso de 50% (cinquenta por cento) do
+            valor da AP (Avaliação Presencial).
+          </p>
+          <p>
+            O Exame de cada disciplina será composto de modo similar à Avaliação
+            Presencial em estrutura e tipos de questões, excetuando-se TCC,
+            estágios supervisionados e as disciplinas práticas.
+          </p>
+          <p>
+            A Avaliação Substitutiva de cada disciplina será composta de modo
+            similar à Avaliação Presencial em estrutura, pesos e tipos de
+            questões.
+          </p>
+          <p>
+            Para incentivar o uso pelo aluno das novas tecnologias de
+            comunicação, interação e informação indispensáveis para uma formação
+            de qualidade em um curso da EaD, as avaliações virtuais terão 10%
+            (dez por cento) de sua composição atribuídos a título de
+            participação e interação no ambiente virtual de aprendizagem.
+          </p>
+        </section>
+
+        <section id="avaliacaoAprendizagem2023">
+          <h3>AVALIAÇÃO DE APRENDIZAGEM - A PARTIR DE 2023</h3>
+          <p>
+            <strong>(Somente para os alunos matriculados no currículo 2023 em
+              diante)</strong>
+          </p>
+          <p>
+            O aluno somente poderá ser aprovado e/ou prestar exames com o mínimo
+            de 75% (setenta e cinco por cento) de frequência às atividades
+            programadas para a disciplina.
+          </p>
+          <p>
+            Os critérios de promoção envolvendo simultaneamente a frequência e o
+            aproveitamento escolar são os seguintes:
+          </p>
+          <ul>
+            <li>
+              Se a frequência do aluno for inferior a 75% (setenta e cinco por
+              cento), ele estará reprovado na disciplina;
+            </li>
+          </ul>
+          <ol type="a">
+            <li>
+              Se a Média da Disciplina MD for igual ou superior a 7,0 (sete),
+              o aluno estará aprovado na disciplina. A Média Final é igual à (MF
+              = MD), sem necessidade de realizar o Exame;
+            </li>
+            <li>
+              Se MD for inferior a 7,0 (sete), o aluno deverá submeter-se ao
+              Exame da disciplina; a Média Final (MF) da disciplina para o aluno
+              que realiza o Exame é a média aritmética MF = (MD + EX)/2.
+            </li>
+            <li>
+              Se MF for igual ou superior a 5,0 (cinco), o aluno estará aprovado
+              na disciplina;
+            </li>
+            <li>
+              O aluno estará reprovado quando obtiver MF inferior a 5,0 (cinco)
+              e ficará sujeito ao regime de dependência na disciplina.
+            </li>
+            <li>
+              Quando a MD for maior ou igual a 6,7 (seis vírgula sete) e menor
+              que 7,0 (sete), a MD será arredondada para 7,0 (sete). Quando a MF
+              for maior ou igual a 4,75 (quatro vírgula setenta e cinco) e menor
+              que 5,0 (cinco), a MF será arredondada para 5,0 (cinco).
+            </li>
+          </ol>
+          <p>
+            A Avaliação Presencial (AP) de cada disciplina poderá ser composta
+            de questões objetivas e questões discursivas, de sorte que as
+            questões discursivas tenham peso de 50% (cinquenta por cento) do
+            valor da AP (Avaliação Presencial).
+          </p>
+          <p>
+            O Exame de cada disciplina será composto de modo similar à Avaliação
+            Presencial em estrutura e tipos de questões, excetuando-se TCC,
+            estágios supervisionados e as disciplinas práticas.
+          </p>
+          <p>
+            A Avaliação Substitutiva de cada disciplina será composta de modo
+            similar à Avaliação Presencial em estrutura, pesos e tipos de
+            questões.
+          </p>
+          <p>
+            Para incentivar o uso pelo aluno das novas tecnologias de
+            comunicação, interação e informação indispensáveis para uma formação
+            de qualidade em um curso da EaD, as avaliações virtuais terão 10%
+            (dez por cento) de sua composição atribuídos a título de
+            participação e interação no ambiente virtual de aprendizagem.
+          </p>
+        </section>
+      </div>
     </div>
   </main>
 
